@@ -11,9 +11,21 @@
   </image>
 
   <lastBuildDate>
-    Sun, 01 Nov 2026 20:45 +0200
+    Sat, 05 Dec 2026 01:45 +0200
   </lastBuildDate>
   <ttl>20000</ttl>
+
+  <item>
+    <title>Setting up a local git server, because why not</title>
+    <description>
+      &lt;p&gt;I tried to set up a local git server, because GitHub's servers can't stop catching on fire, apparently !&lt;/p&gt;
+      &lt;p&gt;- Miles ^= || =^&lt;/p&gt;
+    </description>
+    <link>https://nilten.net/blogs/local_git_server</link>
+    <pubDate>
+      Sat, 05 Dec 2026 01:45 +0200
+    </pubDate>
+  </item>
 
   <item>
     <title>Coyote vs. ACME is a love letter to a medium in dire times</title>

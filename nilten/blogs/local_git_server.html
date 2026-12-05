@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="author" content='Nils "Miles" Aaron'>
+        <meta name="robots" content="noindex, nofollow">
+        <meta property="og:title" content="Setting up a local git server, because why not">
+        <meta property="og:image" content="../images/blog/blogs/local_git_server/Header.webp">
+        <meta property="og:description" content="I tried to set up a local git server, because GitHub's servers can't stop catching on fire, apparently !">
+        <meta property="og:site_name" content="nilten.net">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Nilten</title>
+        <link href="../CSS/Default.css" rel="stylesheet" type="text/css">
+        <link href="../CSS/Gallery.css" rel="stylesheet" type="text/css">
+        <link rel="icon" type="image/x-icon" href="../images/icons/favicon.png">
+        <script src="../scripts/general/content_include.js"></script>
+    </head>
+    <style>
+        html {
+            background-color: #000000;
+        }
+        </style>
+    <body onload="site_maintenanceMode()">
+        <div id="background03" style="background-image: url('../images/blog/blogs/local_git_server/Header.webp'); opacity: 0.35;"></div>
+
+        <div id="slideshow-fullscreen">
+            <div id="slideshow-fs-image-frame"><img id="slideshow-fs-image"></div>
+            <div id="slideshow-fs-close" onclick="hideFullscreen()"><img src="../../../images/icons/gallery_fullscreen_02.webp" draggable="false"></div>
+        </div>
+
+        <div class="container">
+            <div id="header" style="text-align: center;">
+                <a href="../home.html"><img src="../images/generic/nilten_header_logo.webp" style="max-height: 100%;"></a>
+            </div>
+        </div>
+        <br>
+        <div class="container">
+            <div class="scrollingHeader">
+                <marquee scrollamount="10"><p id="marqueeText" style="margin: 0; padding: 0;">Missingno.</p></marquee>
+            </div>
+        </div>
+        <br>
+        <div class="container" style="padding: 8px;">
+            <div id="flex">
+                <aside id="leftSidebar">
+                    <div id="navDiv">
+                        <ul id="navBar">
+                            <li class="nav_home"><a href="../home.html"><div id="nav-home-tag"></div></a></li>
+                            <li class="nav_miles"><a href="../about.html"><div id="nav-about-tag"></div></a></li>
+                            <li class="nav_art"><a href="../art.html"><div id="nav-art-tag"></div></a></li>
+                            <li class="nav_comics"><a href="../comics.html"><div id="nav-comics-tag"></div></a></li>
+                            <li class="nav_portfolio"><a href="../portfolio.html"><div id="nav-portfolio-tag"></div></a></li>
+                            <li class="nav_blog"><a href="../blogs.html"><div id="nav-blog-tag"></div></a></li>
+                            <li class="nav_social_media"><a href="../links.html"><div id="nav-link-tag"></div></a></li>
+                            <li class="nav_room"><a href="../room.html"><div id="nav-room-tag"></div></a></li>
+                        </ul>    
+                    </div>
+                </aside>
+                <main>
+                    <div class="pageHeaderImage" style="background-image: url('../images/blog/blogs/local_git_server/Header.webp');">
+                        <p style="font-size: 45px; margin-top: 300px; text-decoration: underline; filter: drop-shadow(2px 4px 4px rgba(0, 0, 0, 1));">Setting up a local git server, because why not</p>
+                    </div>
+                </main>
+            </div>
+        </div>
+        <br>
+        <div class="container" style="padding: 15px;">
+            <div id="mainContainerTwo" style="width: 90%; margin: auto;">
+                <div style="display: flex; width: 100%; align-items: center;">
+                    <div style="width: 50%;">
+                        <img src="../images/generic/img_pin_01.webp" style="z-index: 1; position: absolute; width: 100px; transform: translate(215px, -45px) rotate(-24deg) scale(-1, 1);" draggable="false">
+                        <img src="../images/blog/blogs/local_git_server/github_cooked01.webp" style="transform: rotate(-4deg); width: 95%;" class="divSelect" onclick="showFullscreen(), init_fullscreen_img_singular('../images/blog/blogs/local_git_server/github_cooked01.webp')">
+                    </div>
+
+                    <div style="width: 50%;">
+                        <img src="../images/generic/img_pin_01.webp" style="z-index: 1; position: absolute; width: 100px; transform: translate(175px, -40px) rotate(25deg);" draggable="false">
+                        <img src="../images/blog/blogs/local_git_server/github_cooked02.webp" style="transform: rotate(2deg); width: 95%;" class="divSelect" onclick="showFullscreen(), init_fullscreen_img_singular('../images/blog/blogs/local_git_server/github_cooked02.webp')">
+                    </div>
+                </div>
+                <br>
+                <p><i><strong>"Wow ! This really rocks !"</strong></i>, said absolutely no one, as GitHub's servers continuously cought fire almost every single day for many many months now at this point, being the result of corporate enshittification and vibe-coded projects being pushed to GitHub's servers at inhumane speeds.</p>
+                <br>
+                <p>Over the last few months, almost a year now at this point, GitHub has become quite a pain for many developers around the world, with services being impacted nearly every single day.</p>
+                <p>Just taking a look at <i>isgithubcooked.com</i> shows you, that things are looking pretty bad, with some of Github's services like GitHub Actions, the service i use to push my site updates to Neocities by the way, reaching uptime values of 97% in the last 3 months alone !</p>
+                <p>Now, you may be saying: <i><strong>"97% ? But that's not so bad ! It could be much much worse !"</strong></i><br>
+                   And in theory... you'd be right ! </p>
+                <p>However, when services like Amazon Web Services promise uptime of AT LEAST 99.99% each month and with milions of developers relying on the availability of GitHub's servers every single day, you may start to see why this is such a big problem. <br>
+                   I mean heck, the first few months of 2026 went so horrible for GitHub, that uptime of some GitHub services even momentarily dropped below 90%.</p>
+                <p>So in the industry, the current state of GitHub's servers is usually refered to as: <strong><i>"Bad ! Horrible, even !"</i></strong></p>
+
+                <p><i><strong>"But... what does one do in this kind of a situation?"</strong></i>, said those, wanting to be freed from the shackles of Microsoft and Copilot. The awnser is simple: <strong>Self hosting, baby !</strong></p>
+                <br>
+
+                <p>Introducing, the star of today's show: <i><strong>The Dell Optiplex 7010 !</strong></i></p>
+                <div style="display: flex; width: 100%; align-items: center; margin: 30px 0;">
+                    <div style="width: 50%; margin: auto;">
+                        <img src="../images/generic/img_pin_01.webp" style="z-index: 1; position: absolute; width: 100px; transform: translate(210px, -35px) rotate(-20deg) scale(-1, 1);" draggable="false">
+                        <img src="../images/blog/blogs/local_git_server/optiplex01.webp" style="transform: rotate(-2deg); width: 65%; display: block; margin: auto;" class="divSelect" onclick="showFullscreen(), init_fullscreen_img_singular('../images/blog/blogs/local_git_server/optiplex01.webp')">
+                    </div>
+
+                    <div style="width: 50%; margin: auto;">
+                        <img src="../images/generic/img_pin_01.webp" style="z-index: 1; position: absolute; width: 100px; transform: translate(200px, -40px) rotate(15deg);" draggable="false">
+                        <img src="../images/blog/blogs/local_git_server/optiplex02.webp" style="transform: rotate(2deg); width: 95%; display: block; margin: auto;" class="divSelect" onclick="showFullscreen(), init_fullscreen_img_singular('../images/blog/blogs/local_git_server/optiplex02.webp')">
+                    </div>
+                </div>
+
+                <p>I've had this thing in my possession for quite some time now and i've actually been wanting to turn this thing into a home server for a while ! I feel like now, that GitHub is seemingly getting more and more unreliable by the day, would be the perfect time to put that plan to fruition.<br>
+                   Additionally i also plan on using the Optiplex as a backup server to store archives of all of my Clip Studio Paint and Blender project files and all that jazz.</p>
+
+                <p>The hardware with which i'm working here is fairly typical for a 2012-ish Dell Optiplex primarily made for running basic office tasks like writing word documents, boasting an Intel Core i5-3470 with 4 cores.</p>
+
+                <p>Initially this PC also came with only 4GB of RAM, which back then would have been just fine for your run-of-the-mill Office PC, but by today's standards... that's not a lot ! Especially not for a home server !<br>
+                Luckily i still had some DDR3 sticks lying around, bumping this puppy up to a very unproportional amount of 20GB of RAM, spread across 3 sticks ! <small>(Suck it, Sam Altman !)</small></p>
+
+                <div style="width: 100%; margin: 35px 0;">
+                        <img src="../images/generic/img_pin_01.webp" style="z-index: 1; position: absolute; width: 100px; transform: translate(450px, -30px) rotate(-20deg) scale(-1, 1);" draggable="false">
+                        <img src="../images/blog/blogs/local_git_server/optiplex03.webp" style="transform: rotate(-2deg); width: 65%; display: block; margin: auto;" class="divSelect" onclick="showFullscreen(), init_fullscreen_img_singular('../images/blog/blogs/local_git_server/optiplex03.webp')">
+                </div>
+
+                <p>I know, with this mash-up of RAM sticks installed in this system the speed will be locked to the one of the lower capacity stick, but this will be totaly fine for my needs.</p>
+                <p>Also... were talking about DDR3 here. If RAM speeds really were that important to me for this project i would have chossen a system with support for at least DDR4 modules and a CPU which could handle RAM speeds of more than 1600MT/s ^^'</p>
+                
+                <p>As for the operating system i went with Debian, as i'm fairly familiar with installing it on server-focused systems and because Windows Server can go to hell !</p>
+                <p>I've set up a multi boot USB stick with Ventoy and threw some other Linux ISOs on there as well as, at the time of writing this, i actually have a Framework 13 Pro on it's way and i wanna try out some Linux distros, that aren't Linux Mint, once it arrives !<br>
+                   Not that Linux Mint is bad or anything. Far from it ! I just wanna broaden my horizons with Linux a bit !</p>
+
+                <div style="width: 100%; margin: 35px 0;">
+                    <img src="../images/generic/img_pin_01.webp" style="z-index: 1; position: absolute; width: 100px; transform: translate(480px, -35px) rotate(-20deg) scale(-1, 1);" draggable="false">
+                    <img src="../images/blog/blogs/local_git_server/optiplex04.webp" style="transform: rotate(1deg); width: 70%; display: block; margin: auto;" class="divSelect" onclick="showFullscreen(), init_fullscreen_img_singular('../images/blog/blogs/local_git_server/optiplex04.webp')">
+                </div>
+
+                <p>The Debian installation went without a hitch... until it didn't ! Well, sort of. I was able to install the operating system just fine, however there's no WiFi card built into this system, meaning i wasn't able to set up the package repository, meaning i wouldn't be able to install programms like Git or OpenSSH, which both of these are unarguably very important for what i need !</p>
+                <p>And i sure as hell wasn't about to move this beautiful little setup near my router so i could hook up a LAN cable to this thing ! So for convenience, and to future proof this whole setup if i ever needed to install some updates over the internet, i bought a USB WiFi Adapter for a few bucks.</p>
+                
+                <p>Once everything was set up and i had all of the programs i needed installed, the last thing i basically had to do was to set up a static ip address for the ethernet ports on both the Dell Optiplex, by defining one in the /etc/network/interfaces file, as well as on my main machine, making sure it was in the same 192.168.142.xxx network as the Optiplex.</p>
+                <p>And once that was said and done i hooked up my main machine to the Dell Optiplex and pinged the ip address i had defined earlier and it surprisingly worked right of the bat ! I went into this project expecting to run into some kind of problem at the networking stage, as setting up networks isn't really my forte, but, besides the problem with the missing WiFi card, it worked out just fine !</p>
+                <p>I could even connect to the Optiplex via SSH without any issues, meaning i don't have to pull out that old Acer VGA monitor out of my closet anymore anytime i'd need to configure something on the Optiplex ! Instead, i can do it from the comfort of my main PC now which is nice !</p>
+
+                <div style="width: 100%; margin: 35px 0;">
+                    <img src="../images/generic/img_pin_01.webp" style="z-index: 1; position: absolute; width: 80px; transform: translate(470px, -30px) rotate(-20deg) scale(-1, 1);" draggable="false">
+                    <img src="../images/blog/blogs/local_git_server/optiplex05.webp" style="transform: rotate(-2deg); width: 75%; display: block; margin: auto;" class="divSelect" onclick="showFullscreen(), init_fullscreen_img_singular('../images/blog/blogs/local_git_server/optiplex05.webp')">
+                </div>
+
+                <br>
+
+                <p>And with that, my local git and backup server is ready to go now !</p>
+
+                <p>So, does this mean i am leaving GitHub for good now? Eh.... probably not LMAO. At least not yet.
+
+                <p>As i mentioned earlier, my site still heavily relies on GitHub Actions for automatically pushing updates to Neocities.<br>
+                   I could see myself switching to a more Neocities API focused approach when it comes to automatically pushing updates to Neocities in the future, however i still need some time to figure out how i'd set something like that up.</p>
+
+                <p>Besides, Open Source is pretty freaking awesome ! If i started to host all of my projects and source code files exclusively on my own git server, i'd be spitting in the face of what makes Open Source so awesome, giving others the ability to study your source code, learn from it and perhaps even improving on it !</p>
+
+                <p>Sooo... guess  i'll stick around on GitHub after all (for now) !</p>
+
+                <p>At least i now have my own server where i can both backup important files and store source code for projects, which aren't ment to see the light of day just yet ! <span style="font-size: x-small;">(And where no big tech company can train their AI models on my hard work.)</span></p>
+
+                <div style="width: 100%; margin: 35px 0;">
+                    <img src="../images/generic/img_pin_01.webp" style="z-index: 1; position: absolute; width: 100px; transform: translate(450px, -30px) rotate(-20deg) scale(-1, 1);" draggable="false">
+                    <img src="../images/blog/blogs/local_git_server/77686174277320746869733F.webp" style="transform: rotate(-2deg); width: 70%; display: block; margin: auto;" class="divSelect" onclick="showFullscreen(), init_fullscreen_img_singular('../images/blog/blogs/local_git_server/77686174277320746869733F.webp')">
+                </div>
+
+                <img src="../images/miles_signature.webp" style="float: right; width: 200px; height: auto;" alt="Signature ^=||=^">
+            </div>
+        </div>
+        <br>
+        
+        <div id="footer_include_two"></div>
+        
+        <script src="../scripts/general/scrollHeader.js"></script>
+        <script src="../scripts/portfolio/gallery.js"></script>
+        <script src="../scripts/general/maintenanceKillSwitch.js"></script>
+    </body>
+    </html>
