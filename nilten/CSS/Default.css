@@ -74,7 +74,7 @@ html, body, a:hover{
 }
 
 #background03Home {
-    background-image: url("../images/home/home_bg_sky_layer_01");
+    background-image: url("../images/home/home_bg_sky_layer_01.webp");
     transform: rotate(15deg) translateX(-100vw);
     width: 200vw;
     height: 200vh;
